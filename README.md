@@ -128,30 +128,15 @@ The language packs for these languages are installed:
 
 ## Build the Images
 
-For building the actual `Dockerfile`s, the tool [ORCA](https://github.com/orca-build/orca) is used.
-
-For installing it, you can execute these commands:
-
-```bash
-
-curl -O https://orca-build.io/downloads/orca.zip
-
-unzip -o orca.zip
-```
-
-Then you can build the images into the `dist` directory:
-
-```bash
-php orca.phar --directory="." generate
-```
-
-Finally, you can build the images.
+Each image type has its own directory with a `Dockerfile`. The PHP version is passed as build argument:
 
 ```bash
 # Base needs always to be built first
-docker build dist/images/base/8.6 --tag ghcr.io/astehlik/docker-php/php-base:8.6
+docker build base --build-arg PHP_VERSION=8.6 --tag ghcr.io/astehlik/docker-php/php-base:8.6
 
 # Then build cli / FPM images
-docker build dist/images/cli/8.6 --tag ghcr.io/astehlik/docker-php/php-cli:8.6
-docker build dist/images/fpm/8.6 --tag ghcr.io/astehlik/docker-php/php-fpm:8.6
+docker build cli --build-arg PHP_VERSION=8.6 --tag ghcr.io/astehlik/docker-php/php-cli:8.6
+docker build fpm --build-arg PHP_VERSION=8.6 --tag ghcr.io/astehlik/docker-php/php-fpm:8.6
 ```
+
+To add a new PHP version, add it to the build matrix in `.github/workflows/build_and_push.yml`.

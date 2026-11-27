@@ -13,10 +13,9 @@ runs:
     - name: Build and push base
       uses: docker/build-push-action@v7
       with:
-        context: dist/images/${{ inputs.image_type }}/${{ inputs.php_version }}
+        context: ${{ inputs.image_type }}
+        build-args: PHP_VERSION=${{ inputs.php_version }}
         platforms: linux/amd64,linux/arm64
         outputs: |
           type=image,name=ghcr.io/${{ github.repository }}/php-${{ inputs.image_type }}:${{ inputs.php_version }},compression=zstd,push=true
           type=image,name=astehlik/php-${{ inputs.image_type }}:${{ inputs.php_version }},compression=zstd,push=true
-        cache-to: type=registry,ref=ghcr.io/${{ github.repository }}/php-${{ inputs.image_type }}:${{ inputs.php_version }}-cache,compression=zstd,mode=max
-        cache-from: type=registry,ref=ghcr.io/${{ github.repository }}/php-${{ inputs.image_type }}:${{ inputs.php_version }}-cache

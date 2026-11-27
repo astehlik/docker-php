@@ -5,6 +5,12 @@ on:
   # Triggers the workflow on push or pull request events but only for the main branch
   push:
     branches: ["main"]
+    paths:
+      - "base/**"
+      - "cli/**"
+      - "fpm/**"
+      - ".github/actions/build-image/**"
+      - ".github/workflows/build_and_push.yml"
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
@@ -14,27 +20,9 @@ on:
     - cron: "0 22 * * 5"
 
 jobs:
-  prepare:
-    name: Build Dockerfiles
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-      - name: Download and run Orca
-        run: |
-          curl -O https://orca-build.io/downloads/orca.zip && unzip -o orca.zip && rm orca.zip \
-          && php orca.phar --directory="." generate
-      - name: Upload built Dockerfiles and assets
-        uses: actions/upload-artifact@v7
-        with:
-          name: dist
-          path: dist
-          retention-days: 1
-
   docker:
     name: Build and push Docker Images
     runs-on: ubuntu-latest
-    needs: prepare
     strategy:
       matrix:
         version:
@@ -42,12 +30,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
-      - name: Download dist artifact
-        uses: actions/download-artifact@v8
-        with:
-          name: dist
-          path: dist
-
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
 

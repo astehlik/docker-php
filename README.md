@@ -121,7 +121,7 @@ The language packs for these languages are installed:
 ## Additional Tools in CLI Image
 
 - [Composer](https://getcomposer.org/) (latest version by default, LTS Version 2.2 for older PHP Versions)
-- [Node.js](https://nodejs.org/en/download) v22 (LTS) and npm
+- [Node.js](https://nodejs.org/en/download) v26 (LTS) and npm
 - Deployment tools (for deploying with [TYPO3 Surf](https://github.com/TYPO3/Surf) or [Deployer](https://deployer.org/)):
   OpenSSH Client, Git, rsync
 - Other tools: MariaDB client, wget, jq, make, patch, parallel

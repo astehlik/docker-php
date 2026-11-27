@@ -12,12 +12,11 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     && apt-get update \
     && apt-get dist-upgrade -y \
     && apt-get install -y --no-install-recommends ca-certificates curl gnupg \
-    && mkdir -p /usr/share/keyrings \
-    && gpg --keyserver keyserver.ubuntu.com --recv-keys 71daeaab4ad4cab6 \
-    && gpg -a --export 71daeaab4ad4cab6 | gpg --dearmor > /usr/share/keyrings/ondrej.gpg \
-    && rm -Rf /root/.gnupg \
+    && curl -sSLo /tmp/debsuryorg-archive-keyring.deb https://packages.sury.org/debsuryorg-archive-keyring.deb \
+    && dpkg -i /tmp/debsuryorg-archive-keyring.deb \
+    && rm /tmp/debsuryorg-archive-keyring.deb \
     && . /etc/lsb-release \
-    && echo "deb [signed-by=/usr/share/keyrings/ondrej.gpg] https://ppa.launchpadcontent.net/ondrej/php/ubuntu $DISTRIB_CODENAME main " | tee /etc/apt/sources.list.d/ondrej.list \
+    && echo "deb [signed-by=/usr/share/keyrings/debsuryorg-archive-keyring.gpg] https://packages.sury.org/php/ $DISTRIB_CODENAME main" > /etc/apt/sources.list.d/php.list \
     && apt-get update -y \
     && apt-get install -y --no-install-recommends \
         php{{ phpVersion }}-amqp \

@@ -2,8 +2,7 @@
 
 ARG PHP_VERSION
 
-# hadolint ignore=DL3007
-FROM composer:latest AS composer
+FROM composer:2 AS composer
 
 FROM ghcr.io/astehlik/docker-php/php-base:${PHP_VERSION}
 

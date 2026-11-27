@@ -32,13 +32,13 @@ The images can be pulled via:
 
 **Tag scheme:** `ghcr.io/astehlik/docker-php/php-<image-type>:<version>`
 
-**Example:** `ghcr.io/astehlik/docker-php/php-cli:8.5`
+**Example:** `ghcr.io/astehlik/docker-php/php-cli:8.6`
 
 ### Docker Hub
 
 **Tag scheme:** `astehlik/php-<image-type>:<php-version>`
 
-**Example:** `astehlik/php-cli:8.5`
+**Example:** `astehlik/php-cli:8.6`
 
 ## Permissions concept
 
@@ -149,9 +149,9 @@ Finally, you can build the images.
 
 ```bash
 # Base needs always to be built first
-docker build dist/images/base/8.5 --tag ghcr.io/astehlik/docker-php/php-base:8.5
+docker build dist/images/base/8.6 --tag ghcr.io/astehlik/docker-php/php-base:8.6
 
 # Then build cli / FPM images
-docker build dist/images/cli/8.5 --tag ghcr.io/astehlik/docker-php/php-cli:8.5
-docker build dist/images/fpm/8.5 --tag ghcr.io/astehlik/docker-php/php-fpm:8.5
+docker build dist/images/cli/8.6 --tag ghcr.io/astehlik/docker-php/php-cli:8.6
+docker build dist/images/fpm/8.6 --tag ghcr.io/astehlik/docker-php/php-fpm:8.6
 ```

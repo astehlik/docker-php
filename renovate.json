@@ -1,0 +1,15 @@
+{
+    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+    "extends": ["config:recommended"],
+    "customManagers": [
+        {
+            "customType": "regex",
+            "description": "Node.js major version installed from NodeSource",
+            "managerFilePatterns": ["/(^|/)Dockerfile$/"],
+            "matchStrings": ["ARG NODEJS_VERSION=(?<currentValue>\\d+)"],
+            "depNameTemplate": "node",
+            "datasourceTemplate": "node-version",
+            "versioningTemplate": "node"
+        }
+    ]
+}

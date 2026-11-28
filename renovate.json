@@ -11,5 +11,14 @@
             "datasourceTemplate": "node-version",
             "versioningTemplate": "node"
         }
+    ],
+    "packageRules": [
+        {
+            "description": "Composer 2.2 LTS is the last version that supports PHP < 7.2.5",
+            "matchDatasources": ["docker"],
+            "matchPackageNames": ["composer"],
+            "matchCurrentValue": "2.2",
+            "enabled": false
+        }
     ]
 }

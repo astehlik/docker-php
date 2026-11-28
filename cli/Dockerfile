@@ -4,11 +4,14 @@ ARG PHP_VERSION
 
 FROM composer:2 AS composer
 
+FROM composer:2.2 AS composer-lts
+
 FROM ghcr.io/astehlik/docker-php/php-base:${PHP_VERSION}
 
 ARG NODEJS_VERSION=26
 
 COPY --from=composer /usr/bin/composer /usr/bin/composer
+COPY --from=composer-lts /usr/bin/composer /usr/local/bin/composer-lts
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
@@ -43,6 +46,13 @@ RUN npm install -g npm@latest
 
 # Configure default PHP version
 RUN update-alternatives --set php /usr/bin/php${PHP_VERSION}
+
+# Composer >= 2.3 aborts on PHP < 7.2.5
+RUN if php -r 'exit(PHP_VERSION_ID < 70205 ? 0 : 1);'; then \
+        mv /usr/local/bin/composer-lts /usr/bin/composer; \
+    else \
+        rm /usr/local/bin/composer-lts; \
+    fi
 
 COPY entrypoint.sh /usr/local/bin/docker-php-entrypoint
 RUN chmod +x /usr/local/bin/docker-php-entrypoint

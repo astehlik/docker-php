@@ -11,7 +11,7 @@ runs:
   using: 'composite'
   steps:
     - name: Build and push base
-      uses: docker/build-push-action@v7
+      uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
       with:
         context: ${{ inputs.image_type }}
         build-args: PHP_VERSION=${{ inputs.php_version }}

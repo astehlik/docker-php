@@ -4,6 +4,8 @@ on:
   workflow_call:
   workflow_dispatch:
 
+permissions: {}
+
 jobs:
   docker-registry-cleanup:
     name: Cleanup Docker Registry
@@ -12,7 +14,7 @@ jobs:
       packages: write
     steps:
       - name: Cleanup untagged images
-        uses: dataaxiom/ghcr-cleanup-action@v1
+        uses: dataaxiom/ghcr-cleanup-action@ac45a8c04b1eb4b27974ca79a0a74f344c93664b # v1.3.0
         with:
           validate: true
           delete-untagged: true
